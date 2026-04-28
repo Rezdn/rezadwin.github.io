@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8a0b0;
+    --blush: #f7d6de;
+    --deep: #8b3a52;
+    --cream: #fdf6f0;
+    --gold: #d4a96a;
+    --text: #3a1a25;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ═══════════════════════════ LOGIN PAGE ═══════════════════════════ */
+  #loginPage {
+    position: fixed; inset: 0;
+    z-index: 9999;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, #dabd06 0%, #a14105 50%, #780303 100%);
+    overflow: hidden;
+  }
+
+  #loginPage .bg-anim {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(ellipse 80px 80px at 10% 20%, rgba(232,160,176,0.15) 0%, transparent 100%),
+      radial-gradient(ellipse 120px 120px at 85% 70%, rgba(212,169,106,0.1) 0%, transparent 100%),
+      radial-gradient(ellipse 60px 60px at 50% 50%, rgba(232,160,176,0.08) 0%, transparent 100%);
+    animation: bgPulse 6s ease-in-out infinite alternate;
+  }
+
+  @keyframes bgPulse {
+    from { opacity: 0.6; transform: scale(1); }
+    to   { opacity: 1;   transform: scale(1.05); }
+  }
+
+  .petals-bg {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+
+  .petal {
+    position: absolute;
+    width: 8px; height: 12px;
+    background: radial-gradient(ellipse, rgba(232,160,176,0.6), rgba(232,160,176,0.1));
+    border-radius: 50% 0 50% 0;
+    animation: fall linear infinite;
+    opacity: 0;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.7; }
+    90%  { opacity: 0.5; }
+    100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+
+  .login-card {
+    position: relative; z-index: 2;
+    background: rgba(253,246,240,0.06);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(232,160,176,0.25);
+    border-radius: 24px;
+    padding: 52px 48px;
+    width: 380px;
+    text-align: center;
+    box-shadow: 0 32px 64px rgba(0,0,0,0.4), 0 0 80px rgba(232,160,176,0.08);
+    animation: cardIn 0.8s cubic-bezier(0.34,1.56,0.64,1) forwards;
+  }
+
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.92); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .login-card .lock-icon {
+    font-size: 48px; margin-bottom: 8px;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .login-card h1 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--blush);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+
+  .login-card p.sub {
+    color: rgba(247,214,222,0.6);
+    font-size: 13px;
+    margin-bottom: 36px;
+    font-weight: 300;
+  }
+
+  .input-group {
+    position: relative;
+    margin-bottom: 18px;
+    text-align: left;
+  }
+
+  .input-group label {
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(232,160,176,0.7);
+    margin-bottom: 8px;
+  }
+
+  .input-group input {
+    width: 100%;
+    padding: 14px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(232,160,176,0.2);
+    border-radius: 12px;
+    color: var(--blush);
+    font-size: 15px;
+    font-family: 'Lato', sans-serif;
+    outline: none;
+    transition: all 0.3s;
+  }
+
+  .input-group input::placeholder { color: rgba(247,214,222,0.3); }
+
+  .input-group input:focus {
+    border-color: rgba(232,160,176,0.6);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 20px rgba(232,160,176,0.12);
+  }
+
+  .login-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--deep), #c0566e);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    font-family: 'Lato', sans-serif;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .login-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(139,58,82,0.5);
+  }
+
+  .login-btn:active { transform: translateY(0); }
+
+  .login-btn::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+    opacity: 0; transition: opacity 0.3s;
+  }
+
+  .login-btn:hover::after { opacity: 1; }
+
+  .error-msg {
+    color: #ff8fa3;
+    font-size: 13px;
+    margin-top: 14px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    min-height: 20px;
+  }
+
+  .error-msg.show { opacity: 1; }
+
+  /* ═══════════════════════════ MAIN SITE ═══════════════════════════ */
+  #mainSite {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s;
+  }
+
+  #mainSite.visible { opacity: 1; }
+
+  /* ─── Section: Hero ─── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(160deg, #dabd06 0%, #a14105 50%, #780303 100%);
+  }
+
+  /* animated background image overlay */
+  .hero-bg {
+    position: absolute; inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1490750967868-88df5691cc49?w=1600&auto=format');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    animation: heroZoom 20s ease-in-out infinite alternate;
+  }
+
+  @keyframes heroZoom {
+    from { transform: scale(1); }
+    to   { transform: scale(1.1); }
+  }
+
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(77, 139, 58, 0.25) 0%, rgba(26,10,16,0.7) 70%);
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 40px 24px;
+    animation: fadeUp 1.2s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .flower-row {
+    font-size: 28px;
+    letter-spacing: 8px;
+    margin-bottom: 24px;
+    animation: flowerSway 4s ease-in-out infinite;
+  }
+
+  @keyframes flowerSway {
+    0%, 100% { letter-spacing: 8px; }
+    50%       { letter-spacing: 12px; }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 80px);
+    font-style: italic;
+    color: var(--blush);
+    line-height: 1.1;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 20px rgba(139,58,82,0.5);
+  }
+
+  .hero h1 span {
+    color: var(--gold);
+    display: block;
+  }
+
+  .hero .tagline {
+    font-size: 15px;
+    color: rgba(247,214,222,0.7);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 18px;
+    font-weight: 300;
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    color: rgba(247,214,222,0.5);
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    animation: bounce 2s ease-in-out infinite;
+    z-index: 2;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* ─── Section: Message ─── */
+  .section-message {
+    background: var(--cream);
+    padding: 100px 24px;
+    text-align: center;
+    position: relative;
+  }
+
+  .section-message::before {
+    content: '"';
+    position: absolute; top: 40px; left: 50%; transform: translateX(-50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    color: rgba(232,160,176,0.15);
+    line-height: 1;
+  }
+
+  .section-message .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 20px;
+  }
+
+  .section-message h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    color: var(--deep);
+    margin-bottom: 40px;
+    line-height: 1.2;
+  }
+
+  .message-text {
+    max-width: 680px;
+    margin: 0 auto;
+    font-size: 17px;
+    line-height: 1.9;
+    color: #5a3040;
+    font-weight: 300;
+  }
+
+  .message-text p { margin-bottom: 20px; }
+  .message-text p:last-child { margin-bottom: 0; }
+
+  .message-sig {
+    margin-top: 48px;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--deep);
+  }
+
+  /* ─── Section: Sorry ─── */
+  .section-sorry {
+    background: linear-gradient(160deg, #2a0e18, #4a1a2e, #2a0e18);
+    padding: 100px 24px;
+    text-align: center;
+    color: var(--blush);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-sorry::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1200&auto=format') center/cover;
+    opacity: 0.06;
+  }
+
+  .section-sorry .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .section-sorry h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 5vw, 46px);
+    margin-bottom: 36px;
+    position: relative;
+  }
+
+  .sorry-text {
+    max-width: 620px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 2;
+    color: rgba(247,214,222,0.8);
+    font-weight: 300;
+    position: relative;
+  }
+
+  .sorry-text p { margin-bottom: 20px; }
+
+  .sorry-card {
+    display: inline-block;
+    margin-top: 48px;
+    padding: 24px 40px;
+    border: 1px solid rgba(212,169,106,0.4);
+    border-radius: 16px;
+    background: rgba(212,169,106,0.08);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 20px;
+    color: var(--gold);
+    position: relative;
+  }
+
+  /* ─── Section: Photos ─── */
+  .section-photos {
+    background: var(--cream);
+    padding: 100px 0;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .section-photos .header {
+    padding: 0 24px;
+    margin-bottom: 60px;
+  }
+
+  .section-photos .label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 16px;
+  }
+
+  .section-photos h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 42px);
+    color: var(--deep);
+  }
+
+  .section-photos .sub {
+    color: rgba(90,48,64,0.6);
+    font-size: 14px;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  /* Carousel */
+  .carousel-wrapper {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    padding-bottom: 20px;
+  }
+
+  .carousel-track {
+    display: flex;
+    gap: 24px;
+    padding: 20px 60px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .carousel-track::-webkit-scrollbar { display: none; }
+
+  .photo-card {
+    flex: 0 0 320px;
+    scroll-snap-align: center;
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    box-shadow: 0 20px 60px rgba(139,58,82,0.2);
+    transition: transform 0.4s, box-shadow 0.4s;
+    cursor: pointer;
+  }
+
+  .photo-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 32px 80px rgba(139,58,82,0.3);
+  }
+
+  .photo-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s;
+  }
+
+  .photo-card:hover img { transform: scale(1.08); }
+
+  .photo-card .caption {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: linear-gradient(transparent, rgba(26,10,16,0.85));
+    padding: 40px 20px 20px;
+    color: var(--blush);
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 15px;
+    transform: translateY(100%);
+    transition: transform 0.4s;
+  }
+
+  .photo-card:hover .caption { transform: translateY(0); }
+
+  .carousel-nav {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .carousel-nav button {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(139,58,82,0.3);
+    background: transparent;
+    color: var(--deep);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .carousel-nav button:hover {
+    background: var(--deep);
+    color: white;
+    box-shadow: 0 8px 20px rgba(139,58,82,0.3);
+  }
+
+  /* Music player */
+  .music-player {
+    position: fixed;
+    bottom: 28px; right: 28px;
+    z-index: 999;
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(26,10,16,0.92);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(232,160,176,0.2);
+    border-radius: 60px;
+    padding: 12px 22px 12px 14px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+    transition: all 0.4s;
+  }
+
+  .music-player.hidden { transform: translateY(100px); opacity: 0; }
+
+  .play-btn {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--deep), #c0566e);
+    border: none;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+  }
+
+  .play-btn:hover { transform: scale(1.1); }
+
+  .music-info {
+    display: flex; flex-direction: column;
+  }
+
+  .music-title {
+    color: var(--blush);
+    font-size: 13px;
+    font-weight: 400;
+  }
+
+  .music-sub {
+    color: rgba(247,214,222,0.5);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+
+  .music-waves {
+    display: flex; align-items: flex-end; gap: 3px;
+    height: 20px;
+  }
+
+  .wave-bar {
+    width: 3px;
+    background: var(--rose);
+    border-radius: 2px;
+    animation: waveAnim 0.8s ease-in-out infinite;
+    opacity: 0;
+  }
+
+  .wave-bar:nth-child(1) { animation-delay: 0s;    height: 10px; }
+  .wave-bar:nth-child(2) { animation-delay: 0.15s; height: 16px; }
+  .wave-bar:nth-child(3) { animation-delay: 0.3s;  height: 12px; }
+  .wave-bar:nth-child(4) { animation-delay: 0.45s; height: 18px; }
+
+  @keyframes waveAnim {
+    0%, 100% { transform: scaleY(0.4); }
+    50%       { transform: scaleY(1); }
+  }
+
+  .music-player.playing .wave-bar { opacity: 1; }
+
+  /* ─── Section: Closing ─── */
+  .section-closing {
+    background: linear-gradient(160deg, #1a0a10, #3d1525, #1a0a10);
+    padding: 120px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .closing-stars {
+    position: absolute; inset: 0;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: rgba(247,214,222,0.6);
+    border-radius: 50%;
+    animation: twinkle 3s ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50%       { opacity: 1;   transform: scale(1.5); }
+  }
+
+  .section-closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(34px, 6vw, 64px);
+    color: var(--blush);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  .section-closing h2 em {
+    color: var(--gold);
+    display: block;
+    font-size: 0.7em;
+    margin-top: 8px;
+  }
+
+  .closing-text {
+    max-width: 500px;
+    margin: 0 auto 52px;
+    color: rgba(247,214,222,0.6);
+    font-size: 16px;
+    line-height: 1.8;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .hearts {
+    font-size: 36px;
+    letter-spacing: 12px;
+    animation: heartBeat 2s ease-in-out infinite;
+  }
+
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.15); }
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 500px) {
+    .login-card { width: 92%; padding: 40px 28px; }
+    .photo-card { flex: 0 0 260px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════ LOGIN PAGE ══════════════ -->
+<div id="loginPage">
+  <div class="bg-anim"></div>
+  <div class="petals-bg" id="petalsBg"></div>
+
+  <div class="login-card">
+    <div class="lock-icon">🔒</div>
+    <h1>Khusus Buat Kamu</h1>
+    <p class="sub">Masukkan akses yang telah diberikan</p>
+
+    <div class="input-group">
+      <label>Username</label>
+      <input type="text" id="usernameInput" placeholder="username kamu..." autocomplete="off">
+    </div>
+
+    <div class="input-group">
+      <label>Password</label>
+      <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="off">
+    </div>
+
+    <button class="login-btn" onclick="doLogin()">Masuk</button>
+    <div class="error-msg" id="errorMsg">Username atau password salah. Coba lagi 💔</div>
+  </div>
+</div>
+
+<!-- ══════════════ MUSIC PLAYER ══════════════ -->
+<div class="music-player hidden" id="musicPlayer">
+  <button class="play-btn" id="playBtn" onclick="toggleMusic()">▶</button>
+  <div class="music-info">
+    <span class="music-title">Lagu Untukmu</span>
+    <span class="music-sub">Selamat ulang tahun 🎂</span>
+  </div>
+  <div class="music-waves">
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+    <div class="wave-bar"></div>
+  </div>
+</div>
+
+<!-- ══════════════ MAIN SITE ══════════════ -->
+<div id="mainSite">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="flower-row"></div>
+      <h1>
+        Selamat Ulang Tahun
+        <span>Tian Dyandra</span>
+      </h1>
+      <p class="tagline">Semoga jadi hari terbaik buat kamu</p>
+    </div>
+    <div class="scroll-hint">↓ &nbsp; scroll ke bawah &nbsp; ↓</div>
+  </section>
+
+  <!-- BIRTHDAY MESSAGE -->
+  <section class="section-message">
+    <h2>Di hari yang indah ini, izinkan<br>aku mengucapkan...</h2>
+    <div class="message-text">
+      <p>
+        Hari ini adalah hari yang sangat spesial — hari di mana kamu hadir di dunia ini, dan karena itu semua orang yang menyayangimu bersyukur. Semoga setiap detik di hari ulang tahunmu ini dipenuhi dengan kebahagiaan, senyuman, dan cinta.
+      </p>
+      <p>
+        Kamu adalah seseorang yang luar biasa. Caramu tersenyum, caramu tertawa kecil, caramu menghadapi hari-hari — semuanya membuat orang-orang di sekitarmu merasa hangat. Jangan pernah berhenti jadi dirimu sendiri.
+      </p>
+      <p>
+        Semoga di usiamu yang baru ini, semua mimpi-mimpimu perlahan menjadi nyata. Semoga kamu selalu sehat, bahagia, dan dikelilingi oleh orang-orang yang benar-benar menyayangimu.
+      </p>
+    </div>
+    <div class="message-sig">— Dengan sepenuh hati 🌹</div>
+  </section>
+
+  <!-- SORRY / APOLOGY -->
+  <section class="section-sorry">
+    <div class="label">💌 Dari Hati yang Tulus</div>
+    <h2>Dan satu hal lagi...</h2>
+    <div class="sorry-text">
+      <p>
+        Di hari istimewa ini, aku juga ingin menggunakan kesempatan ini untuk meminta maaf dengan sungguh-sungguh. Aku tahu ada hal-hal yang pernah aku lakukan — atau tidak aku lakukan — yang mungkin menyakitimu.
+      </p>
+      <p>
+        Tidak ada kata-kata yang cukup untuk menggambarkan betapa menyesalnya aku. Kamu layak mendapatkan yang terbaik, dan aku berjanji untuk terus berusaha lebih baik lagi.
+      </p>
+      <p>
+        Maafkan aku ya. Dari lubuk hati yang paling dalam.
+      </p>
+    </div>
+    <div class="sorry-card">
+      "Maafkan aku... dengan segenap hati 🤍"
+    </div>
+  </section>
+
+  <!-- PHOTO GALLERY -->
+  <section class="section-photos" id="photosSection">
+    <div class="header">
+      <div class="label">📷 Kenangan Indah</div>
+      <h2>Momen-momen yang tak terlupakan</h2>
+      <p class="sub">Geser untuk menjelajahi kenangan kita ✨ — musik akan otomatis berbunyi</p>
+    </div>
+
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- ════ FOTO 1 — Ganti URL src dengan foto aslimu ════ -->
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1529513586651-e5cfea854a33?w=600&auto=format" alt="Kenangan 1">
+          <div class="caption">Momen yang selalu kurindukan 🌸</div>
+        </div>
+
+        <!-- ════ FOTO 2 ════ -->
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1544717305-2782549b5136?w=600&auto=format" alt="Kenangan 2">
+          <div class="caption">Senyummu yang membuatku bahagia ✨</div>
+        </div>
+
+        <!-- ════ FOTO 3 ════ -->
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=600&auto=format" alt="Kenangan 3">
+          <div class="caption">Hari-hari yang indah bersamamu 💕</div>
+        </div>
+
+        <!-- ════ FOTO 4 ════ -->
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?w=600&auto=format" alt="Kenangan 4">
+          <div class="caption">Kenangan yang akan selalu kuingat 🌺</div>
+        </div>
+
+        <!-- ════ FOTO 5 ════ -->
+        <div class="photo-card">
+          <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=600&auto=format" alt="Kenangan 5">
+          <div class="caption">Kamu adalah bagian terindah 💖</div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="carousel-nav">
+      <button onclick="scrollCarousel(-1)">←</button>
+      <button onclick="scrollCarousel(1)">→</button>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="section-closing">
+    <div class="closing-stars" id="closingStars"></div>
+    <h2>
+      Semoga Hari Ini
+      <em>selalu jadi milikmu 🌟</em>
+    </h2>
+    <p class="closing-text">
+      Terima kasih sudah ada, terima kasih sudah menjadi kamu. Selamat ulang tahun, semoga semua yang terbaik selalu menyertaimu.
+    </p>
+    <div class="hearts">🤍 💗 🌸</div>
+  </section>
+
+</div>
+
+<!-- AUDIO ELEMENT — Ganti src dengan URL lagu yang kamu mau -->
+<audio id="bgMusic" loop>
+  <!-- Contoh: lagu dari server atau link langsung mp3 -->
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  // ══════════════════════════════════════════
+  //  KONFIGURASI — Edit bagian ini sesuai kebutuhan
+  // ══════════════════════════════════════════
+
+  // ── Daftar username & password yang diizinkan ──
+  const VALID_USERS = [
+    { username: "tian",   password: "hbd2026" },
+    { username: "admin",    password: "admin123" },
+    // Tambahkan lebih banyak akun di sini jika perlu:
+    // { username: "...", password: "..." },
+  ];
+
+  // ══════════════════════════════════════════
+
+  // Generate petals
+  const petalsBg = document.getElementById('petalsBg');
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.cssText = `
+      left: ${Math.random() * 100}%;
+      animation-duration: ${5 + Math.random() * 8}s;
+      animation-delay: ${Math.random() * 8}s;
+      width: ${6 + Math.random() * 8}px;
+      height: ${8 + Math.random() * 10}px;
+    `;
+    petalsBg.appendChild(p);
+  }
+
+  // Generate stars for closing section
+  const closingStars = document.getElementById('closingStars');
+  for (let i = 0; i < 50; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    s.style.cssText = `
+      left: ${Math.random() * 100}%;
+      top: ${Math.random() * 100}%;
+      animation-delay: ${Math.random() * 4}s;
+      animation-duration: ${2 + Math.random() * 3}s;
+    `;
+    closingStars.appendChild(s);
+  }
+
+  // Login
+  function doLogin() {
+    const u = document.getElementById('usernameInput').value.trim().toLowerCase();
+    const p = document.getElementById('passwordInput').value;
+    const err = document.getElementById('errorMsg');
+
+    const match = VALID_USERS.find(x => x.username.toLowerCase() === u && x.password === p);
+
+    if (match) {
+      err.classList.remove('show');
+      const loginPage = document.getElementById('loginPage');
+      loginPage.style.transition = 'opacity 0.8s, transform 0.8s';
+      loginPage.style.opacity = '0';
+      loginPage.style.transform = 'scale(1.05)';
+      setTimeout(() => {
+        loginPage.style.display = 'none';
+        const main = document.getElementById('mainSite');
+        main.style.display = 'block';
+        setTimeout(() => main.classList.add('visible'), 50);
+        document.getElementById('musicPlayer').classList.remove('hidden');
+      }, 800);
+    } else {
+      err.classList.add('show');
+      const card = document.querySelector('.login-card');
+      card.style.animation = 'none';
+      card.style.transform = 'translateX(-10px)';
+      setTimeout(() => {
+        card.style.transition = 'transform 0.5s cubic-bezier(0.36,0.07,0.19,0.97)';
+        card.style.transform = 'translateX(0)';
+      }, 50);
+    }
+  }
+
+  // Enter key for login
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Enter') doLogin();
+  });
+
+  // Music
+  const audio = document.getElementById('bgMusic');
+  const player = document.getElementById('musicPlayer');
+  const playBtn = document.getElementById('playBtn');
+  let musicStarted = false;
+
+  function toggleMusic() {
+    if (audio.paused) {
+      audio.play().then(() => {
+        player.classList.add('playing');
+        playBtn.textContent = '⏸';
+      }).catch(() => {});
+    } else {
+      audio.pause();
+      player.classList.remove('playing');
+      playBtn.textContent = '▶';
+    }
+  }
+
+  // Carousel scroll triggers music
+  const track = document.getElementById('carouselTrack');
+
+  track.addEventListener('scroll', () => {
+    if (!musicStarted && track.scrollLeft > 30) {
+      musicStarted = true;
+      audio.play().then(() => {
+        player.classList.add('playing');
+        playBtn.textContent = '⏸';
+      }).catch(() => {});
+    }
+  });
+
+  function scrollCarousel(dir) {
+    track.scrollBy({ left: dir * 340, behavior: 'smooth' });
+  }
+
+  // Also allow touch swipe
+  let touchStartX = 0;
+  track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; });
+  track.addEventListener('touchend', e => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) scrollCarousel(diff > 0 ? 1 : -1);
+  });
+</script>
+</body>
+</html>
